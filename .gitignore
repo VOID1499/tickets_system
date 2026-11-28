@@ -1,0 +1,27 @@
+# Dependencias de Node.js
+**/node_modules/
+
+# Archivos de entorno
+**/.env
+**/.env.*
+!**/.env.example
+
+# Logs
+**/logs/
+**/*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Archivos temporales
+**/dist/
+**/build/
+**/coverage/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/
+.idea/

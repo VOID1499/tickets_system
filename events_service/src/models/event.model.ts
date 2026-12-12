@@ -8,10 +8,6 @@ export class EventModel {
     public capacity: number,
     public status: EventStatus = "DRAFT",
   ) {}
-
-
-  
-
   
 
 }

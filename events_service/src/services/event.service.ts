@@ -4,29 +4,31 @@ import { EventModel } from "../models/event.model.js";
 export class EventService {
 
     constructor(
-        private repository: EventRepositoryInterface
+        private eventRepository: EventRepositoryInterface
     ) {}
 
     public async findEventById(eventId: number) {
-        const data = await this.repository.findOne(eventId);
+        const data = await this.eventRepository.findOne(eventId);
 
         return data;
     }
 
     public async createEvent(event: EventModel) {
-        const data = await this.repository.create(event);
+        const data = await this.eventRepository.create(event);
 
         return data;
     }
 
     public async findEventsByOrganizerId(organizerId: string) {
-        const data = await this.repository.findByOrganizerId(organizerId);
+
+        const data = await this.eventRepository.findByOrganizerId(organizerId);
 
         return data;
     }
 
     public async updateEvent(event: EventModel) {
-        const data = await this.repository.update(event);
+        
+        const data = await this.eventRepository.update(event);
 
         return data;
     }

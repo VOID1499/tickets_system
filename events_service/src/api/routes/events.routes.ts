@@ -8,13 +8,45 @@ export const createEventsRoutes = (eventsService:EventService) => {
     const router = Router();
 
 
+    //obtener evento por id de evento
     router.get("/:eventId",async (req:Request,res:Response)=>{
 
         const eventId = req.params.eventId;
 
-        const data = await eventsService.finEventById(Number(eventId));
+        const data = await eventsService.findEventById(Number(eventId));
 
         return res.json(data);
+    });
+
+
+    //obtener eventos por id de organizador
+    router.get("/", async (req: Request, res: Response) => {
+        const organizerId = req.query.organizerId as string;
+
+        const data = await eventsService.findEventsByOrganizerId(organizerId);
+
+        return res.json(data);
+    });
+
+    //crear o genera evento
+    router.post("/",async(req:Request,res:Response)=>{
+
+        const body = req.body;
+        const data = await eventsService.createEvent(body);
+
+        return res.json(data)
+
+    });
+
+
+    //actualizar informacion de un evento
+    router.put("/:eventId",async(req:Request,res:Response)=>{
+
+        const body = req.body;
+        const data = await eventsService.updateEvent(body);
+
+        return res.json(data)
+
     });
 
 

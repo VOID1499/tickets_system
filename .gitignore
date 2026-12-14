@@ -28,3 +28,4 @@ Thumbs.db
 
 
 events_service/prisma/generated/
+tickets_service/prisma/generated/

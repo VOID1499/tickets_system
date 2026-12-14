@@ -1,0 +1,34 @@
+generator client {
+    provider = "prisma-client"
+    output   = "./generated/prisma"
+}
+
+datasource db {
+    provider = "postgresql"
+}
+
+model TicketType {
+    id        Int      @id @default(autoincrement())
+    eventId   Int
+    name      String
+    price     Int
+    qty       Int
+
+    tickets   Ticket[]
+}
+
+
+model Ticket {
+    id           Int        @id @default(autoincrement())
+    code         String     @unique
+    status       TicketStatus @default(AVAILABLE)
+
+    ticketTypeId Int
+    ticketType   TicketType @relation(fields: [ticketTypeId], references: [id])
+}
+
+enum TicketStatus {
+    AVAILABLE
+    USED
+    CANCELLED
+}

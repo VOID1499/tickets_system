@@ -8,6 +8,7 @@ import { EventRepositoryMemory } from "../../repository/event.repository.memory.
 
 //enrutadores
 import { createEventsRoutes } from "./events.routes.js";
+import { EventRepositoryPg } from "../../repository/event.repository-pg.js";
 
 
 export class AppRoutes{
@@ -22,7 +23,7 @@ export class AppRoutes{
             res.send("Hola mundo!")
         });
 
-        router.use("/api/events",createEventsRoutes(new EventService(new EventRepositoryMemory())));
+        router.use("/api/events",createEventsRoutes(new EventService(new EventRepositoryPg())));
 
         
         return router;

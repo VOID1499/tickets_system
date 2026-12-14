@@ -19,7 +19,7 @@ export class EventService {
         return data;
     }
 
-    public async findEventsByOrganizerId(organizerId: string) {
+    public async findEventsByOrganizerId(organizerId: number) {
 
         const data = await this.eventRepository.findByOrganizerId(organizerId);
 

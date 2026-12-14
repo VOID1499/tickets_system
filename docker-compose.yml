@@ -1,3 +1,4 @@
+
 services:
   events-db:
     image: postgres:17-alpine
@@ -17,5 +18,24 @@ services:
       timeout: 5s
       retries: 5
 
+  tickets-db:
+    image: postgres:17-alpine
+    container_name: tickets-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: tickets_user
+      POSTGRES_PASSWORD: tickets_password
+      POSTGRES_DB: tickets_db
+    ports:
+      - "5435:5432"
+    volumes:
+      - tickets_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tickets_user -d tickets_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
 volumes:
   events_data:
+  tickets_data:

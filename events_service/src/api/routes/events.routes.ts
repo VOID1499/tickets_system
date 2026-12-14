@@ -20,8 +20,8 @@ export const createEventsRoutes = (eventsService:EventService) => {
 
 
     //obtener eventos por id de organizador
-    router.get("/", async (req: Request, res: Response) => {
-        const organizerId = req.query.organizerId as string;
+   router.get("/", async (req: Request, res: Response) => {
+        const organizerId = Number(req.query.organizerId);
 
         const data = await eventsService.findEventsByOrganizerId(organizerId);
 

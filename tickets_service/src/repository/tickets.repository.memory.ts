@@ -1,7 +1,7 @@
 
 import type { CreateTypeTicketInput } from "../dto/createTypeTicketInput.dto.js";
 import type { TicketsRepositoryInterface } from "../interfaces/tickets.repository.interface.js";
-import { TicketTypeModel } from "../models/ticket.model.js";
+import { TicketTypeModel } from "../models/ticket-type.model.js";
 
 export class TicketsRepository implements TicketsRepositoryInterface {
 

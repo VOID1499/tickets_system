@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { createTicketsRoutes } from "./tickets.routes.js";
 import { TicketsService } from "../../services/tickets.service.js";
-import { TicketsRepository } from "../../repository/tickets.repository.memory.js";
+import { TicketsRepositoryPg } from "../../repository/tickets.repository-pg.js";
 
 //servicios
 
@@ -24,7 +24,7 @@ export class AppRoutes{
 
 
         //
-        router.use("/api/tickets",createTicketsRoutes(new TicketsService(new TicketsRepository())))
+        router.use("/api/tickets",createTicketsRoutes(new TicketsService(new TicketsRepositoryPg())))
         
         return router;
     }

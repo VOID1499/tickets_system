@@ -3,8 +3,14 @@
     "rootDir": ".",
     "outDir": "./dist",
 
-    "module": "NodeNext",
-    "target": "ESNext",
+    
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "target": "ES2023",
+    "esModuleInterop": true,
+    "ignoreDeprecations": "6.0",
+
+
     "types": ["node", "jest", "supertest", "rosie"],
 
     "sourceMap": true,

@@ -20,4 +20,5 @@ model Event {
     organizerId Int
     capacity    Int
     status      EventStatus @default(DRAFT)
+    reserved_capacity Int @default(0)
 }

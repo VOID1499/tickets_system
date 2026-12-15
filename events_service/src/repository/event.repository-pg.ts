@@ -60,4 +60,25 @@ export class EventRepositoryPg implements EventRepositoryInterface {
 
   }
 
+
+
+  async reserveCapacity(eventId: number, qty: number):Promise<any> {
+    
+    console.log(eventId,qty)
+    //bloquea la fila para su actualizacion y asi evitar sobre reserva
+      const result = await prisma.$queryRaw`
+          UPDATE "Event"
+          SET "reserved_capacity" = "reserved_capacity" + ${qty}
+          WHERE id = ${eventId}
+          AND "reserved_capacity" + ${qty} <= capacity
+          RETURNING *
+      `;
+
+      if (result.length === 0) {
+          throw CustomError.badRequest("Capacidad del evento excedida");
+      }
+
+      return result[0];
+  }
+
 }

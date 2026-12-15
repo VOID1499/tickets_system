@@ -6,4 +6,9 @@ export interface EventRepositoryInterface {
   create(event: CreateEventInput): Promise<EventModel | null>;
   findByOrganizerId(organizerId: number): Promise<EventModel[] | null>;
   update(event: EventModel): Promise<EventModel | null>;
+
+
+  //capacidad del evento
+
+  reserveCapacity(eventId:number,qty:number):Promise<void>
 }

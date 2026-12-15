@@ -8,14 +8,13 @@ export const createTicketsRoutes = (ticketService:TicketsService) => {
     const router = Router();
 
     router.post("/",async(req:Request,res:Response)=>{
-
         const body = req.body;
-
         const data = await ticketService.createTicketType(body);
-
         return res.json(data)
 
     });
+
+  
 
 
     return router;

@@ -4,11 +4,11 @@ import { Router } from "express";
 import { EventService } from "../../services/event.service.js";
 
 //repositorios
-import { EventRepositoryMemory } from "../../repository/event.repository.memory.js";
+import { EventRepositoryPg } from "../../repository/event.repository-pg.js";
+
 
 //enrutadores
 import { createEventsRoutes } from "./events.routes.js";
-import { EventRepositoryPg } from "../../repository/event.repository-pg.js";
 
 
 export class AppRoutes{

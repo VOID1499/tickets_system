@@ -8,6 +8,7 @@ CREATE TABLE "Event" (
     "organizerId" INTEGER NOT NULL,
     "capacity" INTEGER NOT NULL,
     "status" "EventStatus" NOT NULL DEFAULT 'DRAFT',
+    "reserved_capacity" INTEGER NOT NULL DEFAULT 0,
 
     CONSTRAINT "Event_pkey" PRIMARY KEY ("id")
 );

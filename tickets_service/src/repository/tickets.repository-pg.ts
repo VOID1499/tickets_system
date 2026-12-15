@@ -8,6 +8,7 @@ export class TicketsRepositoryPg implements TicketsRepositoryInterface {
     
     //crea un tipo de ticket
     async createTicketType(data: CreateTypeTicketInput): Promise<TicketTypeModel> {
+        
         const tipo_de_ticket = await prisma.ticketType.create({
             data:{
                 name:data.name,
@@ -20,12 +21,29 @@ export class TicketsRepositoryPg implements TicketsRepositoryInterface {
         return tipo_de_ticket as unknown as TicketTypeModel;
         
     }
-    findTicketTypeById(id: number): Promise<TicketTypeModel | null> {
-        throw new Error("Method not implemented.");
+
+    async findTicketTypeById(id: number): Promise<TicketTypeModel | null> {
+        const tipo_de_ticket = await prisma.ticketType.findFirst({
+            where:{
+                id:id
+            }
+        })
+
+
+        return tipo_de_ticket as unknown as TicketTypeModel;
     }
-    findTicketTypesByEventId(eventId: number): Promise<TicketTypeModel[]> {
-        throw new Error("Method not implemented.");
+
+    //buscar tipos de tickets asociados a un evento
+    async findTicketTypesByEventId(eventId: number): Promise<TicketTypeModel[]> {
+        const tipos_de_ticket = await prisma.ticketType.findMany({
+            where:{
+                eventId:eventId
+            }
+        })
+
+        return tipos_de_ticket as unknown as TicketTypeModel[];
     }
+
     updateTicketType(id: number, data: Partial<CreateTypeTicketInput>): Promise<TicketTypeModel | null> {
         throw new Error("Method not implemented.");
     }

@@ -49,6 +49,11 @@ export const createEventsRoutes = (eventsService:EventService) => {
 
     });
 
+    router.post("/reserve-capacity",async(req:Request,res:Response)=>{
+        const body = req.body;
+        const data = await eventsService.reserveCapacity(body.eventId,body.qty)
+        return res.json(data);
+    });
 
     return router;
 };

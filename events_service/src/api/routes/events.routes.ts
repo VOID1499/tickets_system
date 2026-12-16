@@ -55,5 +55,12 @@ export const createEventsRoutes = (eventsService:EventService) => {
         return res.json(data);
     });
 
+
+    router.post("/release-capacity",async(req:Request,res:Response)=>{
+        const body = req.body;
+        const data = await eventsService.releaseCapacity(body.eventId,body.qty)
+        return res.json(data);
+    });
+
     return router;
 };

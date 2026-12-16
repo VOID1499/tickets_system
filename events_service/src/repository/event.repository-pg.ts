@@ -81,4 +81,28 @@ export class EventRepositoryPg implements EventRepositoryInterface {
       return result[0];
   }
 
+
+  async releaseCapacity(eventId: number, qty: number): Promise<any> {
+
+      if (qty <= 0) {
+          throw CustomError.badRequest("La cantidad debe ser mayor a cero");
+      }
+
+      const result = await prisma.$queryRaw`
+          UPDATE "Event"
+          SET "reserved_capacity" = "reserved_capacity" - ${qty}
+          WHERE id = ${eventId}
+          AND "reserved_capacity" >= ${qty}
+          RETURNING *
+      `;
+
+      if (result.length === 0) {
+          throw CustomError.badRequest(
+              "Evento inexistente o capacidad reservada insuficiente"
+          );
+      }
+
+      return result[0];
+  }
+
 }

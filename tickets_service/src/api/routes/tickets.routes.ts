@@ -14,6 +14,14 @@ export const createTicketsRoutes = (ticketService:TicketsService) => {
 
     });
 
+
+    router.get("/ticket-types/event/:eventId",async(req:Request,res:Response)=>{
+        const eventId = Number(req.params.eventId);
+
+        
+        const data = await ticketService.findTicketTypesByEventId(eventId)
+        return res.json(data)
+    });
   
 
 

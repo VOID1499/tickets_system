@@ -4,6 +4,7 @@ CREATE TYPE "TicketStatus" AS ENUM ('AVAILABLE', 'USED', 'CANCELLED');
 -- CreateTable
 CREATE TABLE "TicketType" (
     "id" SERIAL NOT NULL,
+    "eventId" INTEGER NOT NULL,
     "name" TEXT NOT NULL,
     "price" INTEGER NOT NULL,
     "qty" INTEGER NOT NULL,

@@ -32,4 +32,9 @@ export class EventService {
         const data = await this.eventRepository.reserveCapacity(eventId,qty);
         return data;
     }
+
+    public async releaseCapacity(eventId:number,qty:number){
+        const data = await this.eventRepository.releaseCapacity(eventId,qty);
+        return data;
+    }
 }

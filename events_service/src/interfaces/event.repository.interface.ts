@@ -11,4 +11,5 @@ export interface EventRepositoryInterface {
   //capacidad del evento
 
   reserveCapacity(eventId:number,qty:number):Promise<void>
+  releaseCapacity(eventId:number,qty:number):Promise<void>
 }

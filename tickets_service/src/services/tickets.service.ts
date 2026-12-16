@@ -17,25 +17,27 @@ export class TicketsService {
     // Crea un tipo de ticket para asignarlo a un evento
     async createTicketType(input: CreateTypeTicketInput) {
 
-        // 1. Solicitar reserva de capacidad al Events Service
-        const reserva = await this.events_client.reserveCapacity({
-            eventId: input.eventId,
-            qty: input.qty
-        });
+        //Solicitar reserva de capacidad al Events Service
+        const reserva = await this.events_client.reserveCapacity(input.eventId,input.qty);
 
-        // 2. Crear el tipo de ticket en nuestra propia base de datos
+        //Crear el tipo de ticket en nuestra propia base de datos
         try {
             return await this.ticketsRepository.createTicketType(input);
         } catch (error) {
 
             // 3. Si falla la creación, liberar la capacidad reservada
-            await this.events_client.releaseCapacity({
-                eventId: input.eventId,
-                quantity: input.qty
-            });
+            await this.events_client.releaseCapacity(input.eventId,input.qty);
 
-            throw error;
+            throw CustomError.internal("Error al crear el tipo de ticket")
         }
+    }
+
+
+    //Buscar los tipos de tickets asignados a un evento
+    async findTicketTypesByEventId(eventId:number){
+        const tipos_de_tickets = await this.ticketsRepository.findTicketTypesByEventId(eventId);
+
+        return tipos_de_tickets;
     }
 
 }

@@ -12,7 +12,7 @@ export class EventService {
         return data;
     }
 
-    public async createEvent(event: EventModel) {
+    public async createEvent(event:any) {
         const data = await this.eventRepository.create(event);
         return data;
     }

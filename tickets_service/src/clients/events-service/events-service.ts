@@ -20,7 +20,6 @@ export class EventsClient {
 
   async reserveCapacity(id: number,qty:number): Promise<any> {
 
-    try {
       const { data } = await axios.post<any>(`${this.baseUrl}/reserve-capacity`,
             {
               eventId:id,
@@ -29,10 +28,6 @@ export class EventsClient {
           );
 
       return data;
-    } catch (error) {
-      throw CustomError.badRequest("No se pudo reservar la capacidad para el ticket");
-    }
-
     
   }
 

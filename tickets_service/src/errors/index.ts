@@ -19,4 +19,5 @@ export class CustomError extends Error {
   static internal(message = "Internal server error") {
     return new CustomError(message, 500);
   }
+  
 }

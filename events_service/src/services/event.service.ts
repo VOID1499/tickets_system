@@ -37,4 +37,5 @@ export class EventService {
         const data = await this.eventRepository.releaseCapacity(eventId,qty);
         return data;
     }
+    
 }

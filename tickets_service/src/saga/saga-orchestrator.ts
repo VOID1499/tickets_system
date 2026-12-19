@@ -5,7 +5,7 @@ export class SagaOrchestrator {
     
     constructor(
         private steps:SagaStep[],
-        private executeSteps:SagaStep[]
+        private executeSteps:SagaStep[] = []
     ){}
 
     public async execute(){
@@ -28,7 +28,6 @@ export class SagaOrchestrator {
         for(const step  of this.executeSteps.reverse()){
             console.log(`[Saga] compensando ${step.name}`);
             await step.compensate();
-        
         }
     }
 

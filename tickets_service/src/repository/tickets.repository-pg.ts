@@ -28,8 +28,6 @@ export class TicketsRepositoryPg implements TicketsRepositoryInterface {
                 id:id
             }
         })
-
-
         return tipo_de_ticket as unknown as TicketTypeModel;
     }
 

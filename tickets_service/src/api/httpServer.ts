@@ -1,5 +1,6 @@
 import  express, { Router } from "express";
-import { errorHandlerMiddleware } from "./middlewares/error.middleware.js";
+import { ErrorHandlerMiddleware } from "./middlewares/error.middleware.js";
+import { IdempotencyKeyInterceptor } from "./middlewares/idempotency-key-interceptor.middleware.js";
 
 
 interface Options {
@@ -22,15 +23,20 @@ export class Server {
 
     async start(){
 
-        //middlewares
+        //middlewares de express
         this.app.use(express.json());//formato json
         this.app.use(express.urlencoded({extended:true}));//formato x-www-form-urlencoded
-
+        
+        //middleware para caopturar llaves de idempotencia
+        this.app.use(IdempotencyKeyInterceptor);
+        
         //rutas inyectadas
         this.app.use(this.routes);
 
+        //captura llaves de idempotencia
+
         //manejador central de errores
-        this.app.use(errorHandlerMiddleware);
+        this.app.use(ErrorHandlerMiddleware);
 
         const server = this.app.listen(this.port,()=>{
             console.log(`Server on port: ${this.port}`)

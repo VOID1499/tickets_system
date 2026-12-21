@@ -2,7 +2,7 @@ import type { Request, Response, NextFunction } from "express";
 import { CustomError } from "../../errors/index.js";
 import axios from "axios";
 
-export const errorHandlerMiddleware = (
+export const ErrorHandlerMiddleware = (
     err: unknown,
     req: Request,
     res: Response,

@@ -1,0 +1,9 @@
+export enum SagaStatus {
+    PENDING = "PENDING",
+    RUNNING = "RUNNING",
+    COMPENSATING = "COMPENSATING",
+    COMPLETED = "COMPLETED",
+    COMPENSATED = "COMPENSATED",
+    FAILED = "FAILED"
+}
+

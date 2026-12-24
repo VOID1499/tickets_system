@@ -1,7 +1,5 @@
 import  express, { Router } from "express";
 import { ErrorHandlerMiddleware } from "./middlewares/error.middleware.js";
-import { IdempotencyKeyInterceptor } from "./middlewares/idempotency-key-interceptor.middleware.js";
-
 
 interface Options {
     port:number;
@@ -27,8 +25,6 @@ export class Server {
         this.app.use(express.json());//formato json
         this.app.use(express.urlencoded({extended:true}));//formato x-www-form-urlencoded
         
-        //middleware para caopturar llaves de idempotencia
-        this.app.use(IdempotencyKeyInterceptor);
         
         //rutas inyectadas
         this.app.use(this.routes);

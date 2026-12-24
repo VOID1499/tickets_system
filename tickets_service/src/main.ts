@@ -29,7 +29,7 @@ async function main() {
         const ticketsService = new TicketsService(ticketsRepository,events_client);
 
         // Rutas
-        const routes = AppRoutes.createAppRoutes(ticketsService);
+        const routes = AppRoutes.createAppRoutes(ticketsService,redisDatabase.getClient());
 
         // Servidor
         new Server({

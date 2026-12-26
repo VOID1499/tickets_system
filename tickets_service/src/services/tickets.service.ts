@@ -20,32 +20,18 @@ export class TicketsService {
     // Crea un tipo de ticket para asignarlo a un evento
     async createTicketType(input: CreateTypeTicketInput) {
 
-        const { qty,eventId,price,name } = input;
-        
+        const { qty, eventId } = input;
+
         const steps = [
-            new ReserveCapacityStep(this.events_client,eventId,qty)
-            ,new CreateTicketTypeStep(this.ticketsRepository,input)
+            new ReserveCapacityStep(this.events_client, eventId, qty),
+            new CreateTicketTypeStep(this.ticketsRepository, input)
         ];
 
         const sagaOrchestrator = new SagaOrchestrator(steps);
 
-        await sagaOrchestrator.execute();
+        const results = await sagaOrchestrator.execute();
 
-        /* Implementacion sin saga
-        //Solicitar reserva de capacidad al Events Service
-        const reserva = await this.events_client.reserveCapacity(input.eventId,input.qty);
-        
-        //Crear el tipo de ticket en nuestra propia base de datos
-        try {
-            return await this.ticketsRepository.createTicketType(input);
-        } catch (error) {
-            
-            // 3. Si falla la creación, liberar la capacidad reservada
-            await this.events_client.releaseCapacity(input.eventId,input.qty);
-            
-            throw CustomError.internal("Error al crear el tipo de ticket")
-        }
-        **/
+        return results[1] as TicketTypeModel;
     }
 
 

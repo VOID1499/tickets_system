@@ -12,7 +12,7 @@ export const createEventsRoutes = (eventsService:EventService) => {
     router.get("/:eventId",async (req:Request,res:Response)=>{
 
         const eventId = req.params.eventId;
-
+        console.log(eventId)
         const data = await eventsService.findEventById(Number(eventId));
 
         return res.json(data);

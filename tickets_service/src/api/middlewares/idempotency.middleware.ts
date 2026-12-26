@@ -33,7 +33,7 @@ export const createIdempotencyMiddleware = (redis: RedisClientType) => {
                 .update(JSON.stringify(req.body ?? {}))
                 .digest("hex");
 
-            // Namespace por endpoint y clave
+            // Namespace por endpoint y clave  
             const redisKey = `idempotency:${req.baseUrl}${req.path}:${key}`;
 
             const record: IdempotencyRecord = {
@@ -101,6 +101,7 @@ export const createIdempotencyMiddleware = (redis: RedisClientType) => {
             // primero pasará por esta función interceptora.
             res.json = ((body: unknown) => {
 
+                console.log(`Body final ${body}`)
                 // Recuperamos el código HTTP que estableció el controlador.
                 const status = res.statusCode;
 

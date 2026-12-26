@@ -1,5 +1,5 @@
-export interface SagaStep {
-    name:string,
-    execute():Promise<boolean>,
-    compensate():Promise<void>
+export interface SagaStep<T = unknown> {
+    name: string;
+    execute(): Promise<T>;
+    compensate(): Promise<void>;
 }

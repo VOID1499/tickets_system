@@ -15,7 +15,7 @@ async function main() {
         //await prismaDatabase.connect();
 
         const redisDatabase = new RedisDatabase({connectionString:envs.REDIS_URL});
-        //await redisDatabase.connect();
+        await redisDatabase.connect();
 
         // Repositorios
         const ticketsRepository = new TicketsRepositoryPg(

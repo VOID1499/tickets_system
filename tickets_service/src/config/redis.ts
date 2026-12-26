@@ -24,9 +24,7 @@ export class RedisDatabase {
     async connect(): Promise<void> {
         try {
             await this.client.connect();
-
             console.log("Redis connected successfully");
-
         } catch (error) {
            throw CustomError.internal("Error connecting to Redis");
         }
